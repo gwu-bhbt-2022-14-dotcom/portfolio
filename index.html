@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suvidu Lochana | Biomedical Technologist</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Deep Navy & Platinum Palette - Light Mode */
+      --bg-body: #E0E1DD; /* Platinum */
+      --bg-card: #ffffff;
+      --text-main: #0D1B2A; /* Rich Black */
+      --text-muted: #415A77; /* YInMn Blue */
+      --accent: #1B263B; /* Oxford Blue */
+      --accent-soft: rgba(27, 38, 59, 0.08);
+      --accent-hover: #415A77; 
+      --border-color: #778DA9; /* Silver Lake Blue */
+      --nav-bg: rgba(224, 225, 221, 0.85);
+      --shadow: 0 4px 6px -1px rgba(13, 27, 42, 0.1), 0 2px 4px -2px rgba(13, 27, 42, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(13, 27, 42, 0.15), 0 8px 10px -6px rgba(13, 27, 42, 0.1);
+    }
+
+    body.dark {
+      /* Deep Navy & Platinum Palette - Dark Mode */
+      --bg-body: #0D1B2A; /* Rich Black */
+      --bg-card: #1B263B; /* Oxford Blue */
+      --text-main: #E0E1DD; /* Platinum */
+      --text-muted: #778DA9; /* Silver Lake Blue */
+      --accent: #415A77; /* YInMn Blue */
+      --accent-soft: rgba(65, 90, 119, 0.2);
+      --accent-hover: #778DA9;
+      --border-color: #415A77;
+      --nav-bg: rgba(13, 27, 42, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+    }
+
+    /* --- Navigation --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 5%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* CV Button in Nav */
+    .cv-nav-btn {
+      background: var(--text-main) !important;
+      color: var(--bg-body) !important;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 6px;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease !important;
+      box-shadow: 0 4px 10px rgba(13, 27, 42, 0.2);
+    }
+
+    .cv-nav-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .toggle-btn {
+      background: var(--accent-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toggle-btn:hover {
+      background: var(--text-main);
+      color: var(--bg-body);
+    }
+
+    /* --- Hero Section --- */
+    header {
+      padding: 160px 20px 100px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 40%);
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--bg-card);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      outline: 2px solid var(--accent);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--text-main);
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 1rem auto 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    /* --- Sections & Cards --- */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+      border: 1px solid var(--border-color);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    h2 i {
+      font-size: 1.5rem;
+      opacity: 0.8;
+    }
+
+    /* --- Education & Skills --- */
+    .edu-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .edu-item {
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .edu-item strong {
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-tag {
+      padding: 1rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* --- Projects --- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #1B263B;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      padding: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-info h3 {
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .project-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* --- Contact --- */
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: var(--text-main);
+      color: var(--bg-body) !important;
+      transform: translateX(5px);
+    }
+
+    .contact-item i {
+      font-size: 1.4rem;
+      width: 24px;
+      text-align: center;
+      color: var(--accent);
+      transition: color 0.3s ease;
+    }
+
+    .contact-item:hover i {
+      color: var(--bg-body);
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 5rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      header h1 { font-size: 2.5rem; }
+      .card { padding: 2rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      header { padding: 120px 20px 60px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Suvidu Lochana</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="SUVIDU-LOCHANA-CV.pdf" class="cv-nav-btn" download>
+            <i class="fas fa-file-medical"></i> CV
+          </a>
+        </li>
+      </ul>
+      <button class="toggle-btn" onclick="toggleMode()" id="theme-toggle">
+        <i class="fas fa-moon"></i> <span>Dark</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <img src="profile photo.jpg" alt="Suvidu Lochana" class="profile-img" onerror="this.src='https://via.placeholder.com/180/0D1B2A/E0E1DD?text=SL'">
+    <h1>Suvidu Lochana</h1>
+    <p>Biomedical Technologist specializing in Laboratory Sciences & Instrumentation</p>
+  </header>
+
+  <!-- Content -->
+  <section id="about">
+    <div class="card">
+      <h2><i class="fas fa-microscope"></i> About Me</h2>
+      <p>
+        I am a dedicated Biomedical Technology student at Gampaha Wickramarachchi University of Indigenous Medicine with a profound interest in Medical Laboratory Sciences. 
+        Currently in my 2nd year, I bridge the gap between engineering technology and medical diagnostics.
+      </p>
+      <p>
+        My expertise includes working with biomedical instrumentation and biotechnology fundamentals. I recently completed significant research in Electromyography (EMG), focusing on the detection and analysis of neuromuscular signals.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div class="card" id="education">
+      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <strong>BHSc (Hons) in Biomedical Technology</strong><br>
+          <span style="color: var(--accent); font-weight: 600;">Gampaha Wickramarachchi University</span> • 2nd Year Undergraduate
+        </div>
+        <div class="edu-item">
+          <strong>G.C.E. Advanced Level</strong><br>
+          Engineering Technology Stream • 2022
+        </div>
+        <div class="edu-item">
+          <strong>G.C.E. Ordinary Level</strong><br>
+          Passed with 7 A's  • 2017
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card" id="skills">
+      <h2><i class="fas fa-dna"></i> Core Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-tag"><i class="fas fa-flask-vial"></i> Laboratory Techniques</div>
+        <div class="skill-tag"><i class="fas fa-vials"></i> Instrumentation</div>
+        <div class="skill-tag"><i class="fas fa-cube"></i> 3D Modeling</div>
+        <div class="skill-tag"><i class="fas fa-bacteria"></i> Biotechnology</div>
+        <div class="skill-tag"><i class="fas fa-wave-square"></i> Signal Processing</div>
+        <div class="skill-tag"><i class="fab fa-usb"></i> Arduino</div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card" id="projects">
+      <h2><i class="fas fa-project-diagram"></i> Key Projects</h2>
+      <div class="projects-grid">
+        <!-- EMG Project -->
+        <div class="project-card">
+          <img src="emg project.jpeg" alt="EMG Project" class="project-img" onerror="this.src='https://via.placeholder.com/400x240/1B263B/E0E1DD?text=EMG+Research'">
+          <div class="project-info">
+            <h3>Electromyography (EMG) System</h3>
+            <p>Developed a surface EMG detection system using Arduino to record and analyze forearm muscle activity during various levels of contraction.</p>
+            <p>EMG helps to understand muscle function, nerve supply, and motor unit activity. In this 
+            experiment, surface EMG was used to record muscle activity from the forearm during 
+            different levels of muscle contraction.</p>
+          </div>
+        </div>
+        <!-- Manubrium Project -->
+        <div class="project-card">
+          <img src="manubrium implant.png" alt="Manubrium Implant" class="project-img" onerror="this.src='https://via.placeholder.com/400x240/1B263B/E0E1DD?text=Implant+Design'">
+          <div class="project-info">
+            <h3>Manubrium Implant Design</h3>
+            <p>A custom 3D-modeled manubrial fixation plate designed for thoracic stability, utilizing patient-specific dimensions to minimize tissue irritation.</p>
+            <p>Clinically, fractures or surgical removal due to tumors demand stabilization to protect underlying organs. This 3D‑modeled plate ensures rigid fixation while minimizing stress and tissue irritation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card" id="contact">
+      <h2><i class="fas fa-stethoscope"></i> Get In Touch</h2>
+      <div class="contact-links">
+        <a href="mailto:suvidulochana@gmail.com" class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>suvidulochana@gmail.com</span>
+        </a>
+        <a href="tel:+94712591698" class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+94 71 259 1698</span>
+        </a>
+        <a href="https://wa.me/94712591698" target="_blank" class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp Chat</span>
+        </a>
+        <a href="https://www.facebook.com/suvidu.lochana" target="_blank" class="contact-item">
+          <i class="fab fa-facebook"></i>
+          <span>Facebook Profile</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Suvidu Lochana • Biomedical Technologist Portfolio</p>
+    <p style="margin-top: 10px; opacity: 0.8;"><i class="fas fa-location-dot"></i> Sri Lanka</p>
+  </footer>
+
+  <script>
+    function toggleMode() {
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle');
+      const icon = btn.querySelector('i');
+      const text = btn.querySelector('span');
+
+      body.classList.toggle('dark');
+
+      if (body.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+        text.textContent = 'Light';
+      } else {
+        icon.className = 'fas fa-moon';
+        text.textContent = 'Dark';
+      }
+    }
+  </script>
+</body>
+</html>
